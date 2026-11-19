@@ -3,7 +3,8 @@ import * as obsidian from "obsidian";
 const en = {
 	openToc: "Open folder TOC",
 	unbindFolder: "Unbind folder TOC",
-	createToc: "Create folder TOC note",
+	createTocBeside: "Create TOC note next to folder",
+	createTocInside: "Create TOC note inside folder",
 	useExisting: "Use existing note as folder TOC…",
 	makeTocOf: "Make this note a folder TOC…",
 	unbindNote: "Unbind from folder",
@@ -35,13 +36,14 @@ const en = {
 	untitled: "Untitled",
 	untitledFolder: "Untitled folder",
 	sameNameExists: (name: string) =>
-		`“${name}” already exists next to this folder. Right-click the folder → Use existing note as folder TOC…`,
+		`“${name}” already exists there. Right-click the folder → Use existing note as folder TOC…`,
 };
 
 const zh: typeof en = {
 	openToc: "打开文件夹目录",
 	unbindFolder: "解绑文件夹目录",
-	createToc: "创建文件夹目录笔记",
+	createTocBeside: "在文件夹旁边创建目录笔记",
+	createTocInside: "在文件夹里面创建目录笔记",
 	useExisting: "用已有笔记作为目录…",
 	makeTocOf: "设为某个文件夹的目录…",
 	unbindNote: "解除与文件夹的绑定",
@@ -72,7 +74,7 @@ const zh: typeof en = {
 	exists: "已存在同名文件",
 	untitled: "未命名",
 	untitledFolder: "未命名文件夹",
-	sameNameExists: (name: string) => `文件夹旁边已经有「${name}」了。可以右键文件夹 → 用已有笔记作为目录…`,
+	sameNameExists: (name: string) => `那里已经有「${name}」了。可以右键文件夹 → 用已有笔记作为目录…`,
 };
 
 export type LanguagePref = "auto" | "zh" | "en";

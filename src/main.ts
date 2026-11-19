@@ -191,9 +191,9 @@ export default class BetterFolderNotes extends Plugin {
 		this.changed();
 	}
 
-	/** Creates "<folder name>.md" next to the folder (inside it only for the vault root). */
-	async createTocNote(folder: TFolder) {
-		const home = folder.isRoot() ? folder : (folder.parent ?? this.app.vault.getRoot());
+	/** Creates "<folder name>.md" inside the folder or next to it (the vault root only allows inside). */
+	async createTocNote(folder: TFolder, where: "inside" | "beside") {
+		const home = folder.isRoot() || where === "inside" ? folder : (folder.parent ?? this.app.vault.getRoot());
 		const name = folder.isRoot() ? this.app.vault.getName() : folder.name;
 		const wanted = normalizePath(home.isRoot() ? `${name}.md` : `${home.path}/${name}.md`);
 		if (this.app.vault.getAbstractFileByPath(wanted)) {
@@ -325,7 +325,13 @@ export default class BetterFolderNotes extends Plugin {
 				menu.addItem((i) => i.setTitle(t.openToc).setIcon("list-tree").onClick(() => this.openFile(note)));
 				menu.addItem((i) => i.setTitle(t.unbindFolder).setIcon("unlink").onClick(() => this.unbindFolder(file.path)));
 			} else {
-				menu.addItem((i) => i.setTitle(t.createToc).setIcon("list-tree").onClick(() => void this.createTocNote(file)));
+				if (!file.isRoot())
+					menu.addItem((i) =>
+						i.setTitle(t.createTocBeside).setIcon("list-tree").onClick(() => void this.createTocNote(file, "beside")),
+					);
+				menu.addItem((i) =>
+					i.setTitle(t.createTocInside).setIcon("list-tree").onClick(() => void this.createTocNote(file, "inside")),
+				);
 				menu.addItem((i) =>
 					i.setTitle(t.useExisting).setIcon("link").onClick(() =>
 						new NoteSuggestModal(this.app, (note) => void this.bind(file, note)).open(),
