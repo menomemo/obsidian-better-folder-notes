@@ -194,10 +194,10 @@ export default class BetterFolderNotes extends Plugin {
 		this.changed();
 	}
 
-	/** Creates "<folder name>.md" inside the folder or next to it (the vault root only allows inside). */
+	/** Creates "<folder name>的目录.md" (wording per language) inside the folder or next to it (the vault root only allows inside). */
 	async createTocNote(folder: TFolder, where: "inside" | "beside") {
 		const home = folder.isRoot() || where === "inside" ? folder : (folder.parent ?? this.app.vault.getRoot());
-		const name = folder.isRoot() ? this.app.vault.getName() : folder.name;
+		const name = t.tocNoteName(folder.isRoot() ? this.app.vault.getName() : folder.name);
 		const wanted = normalizePath(home.isRoot() ? `${name}.md` : `${home.path}/${name}.md`);
 		if (this.app.vault.getAbstractFileByPath(wanted)) {
 			// Usually another folder-note plugin's note. Don't touch it; let the user decide.

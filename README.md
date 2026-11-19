@@ -31,7 +31,7 @@ Numbers sort naturally, including Chinese numerals: `2` before `10`, and 第二�
 
 ## How to use it
 
-Right-click a folder and choose **Create TOC note next to folder** or **Create TOC note inside folder**. That's it. The note gets the same name as the folder, so pick whichever side fits how you organize things.
+Right-click a folder and choose **Create TOC note next to folder** or **Create TOC note inside folder**. That's it. The note is called "<folder> TOC" ("项目的目录" in Chinese). Pick whichever side fits how you organize things.
 
 If you already have a note you'd like to use, right-click the folder and choose **Use existing note as folder TOC…**.
 

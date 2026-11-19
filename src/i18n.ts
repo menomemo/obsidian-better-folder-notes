@@ -1,6 +1,7 @@
 import { getLanguage } from "obsidian";
 
 const en = {
+	tocNoteName: (folder: string) => `${folder} TOC`,
 	openToc: "Open folder TOC",
 	unbindFolder: "Unbind folder TOC",
 	createTocBeside: "Create TOC note next to folder",
@@ -40,6 +41,7 @@ const en = {
 };
 
 const zh: typeof en = {
+	tocNoteName: (folder: string) => `${folder}的目录`,
 	openToc: "打开文件夹目录",
 	unbindFolder: "解绑文件夹目录",
 	createTocBeside: "在文件夹旁边创建目录笔记",
@@ -78,6 +80,7 @@ const zh: typeof en = {
 };
 
 const ja: typeof en = {
+	tocNoteName: (folder: string) => `${folder}の目次`,
 	openToc: "フォルダの目次を開く",
 	unbindFolder: "フォルダの目次を解除",
 	createTocBeside: "フォルダの隣に目次ノートを作成",
@@ -116,6 +119,7 @@ const ja: typeof en = {
 };
 
 const ko: typeof en = {
+	tocNoteName: (folder: string) => `${folder} 목차`,
 	openToc: "폴더 목차 열기",
 	unbindFolder: "폴더 목차 연결 해제",
 	createTocBeside: "폴더 옆에 목차 노트 만들기",
@@ -154,6 +158,7 @@ const ko: typeof en = {
 };
 
 const es: typeof en = {
+	tocNoteName: (folder: string) => `Índice de ${folder}`,
 	openToc: "Abrir índice de la carpeta",
 	unbindFolder: "Desvincular índice de la carpeta",
 	createTocBeside: "Crear nota índice junto a la carpeta",
