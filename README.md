@@ -1,31 +1,65 @@
 # Better Folder Notes
 
-Any note can be a folder's table of contents. The file system stays the storage; the TOC is where you work.
+Obsidian 的文件树只能按名字排，文件夹也只能展开、折叠。
+我希望可以给每个项目一页目录，看结构、调顺序、建新文档都在这一页里完成，不用老去翻左边的文件树。
 
-## Use
+于是写了这个插件。
 
-Put a block in any note:
+![左边是 Obsidian 自带的文件树，右边是插件生成的目录](docs/overview.jpg)
+
+左边是 Obsidian 自带的文件树，「第十一章」跑到了「第十章」前面。右边是插件生成的目录。
+
+## 它能做什么
+
+任意一篇笔记都能变成某个文件夹的目录，笔记放在哪、叫什么都可以。
+
+在目录里：
+
+- 点箭头展开子文件夹，点名字打开文件
+- 拖一下就能调顺序，文件名和位置都不会变
+- 在哪个文件夹上点 `+`，新笔记、文件夹或 Canvas 就建在哪
+- 新增、删除、重命名文件后，目录会自己更新
+
+调好的顺序，左边的文件树也会跟着变。点左边已经绑定的文件夹，会直接打开它的目录。
+
+![拖动「第十一章」到最上面，目录和左边的文件树一起更新](docs/reorder.jpg)
+
+## 怎么用
+
+右键一个文件夹，选「创建文件夹目录笔记」，就好了。
+
+如果已经有一篇想当目录的笔记，右键文件夹，选「用已有笔记作为目录…」。
+
+也可以在任意笔记里手写一个目录区块：
 
 ````md
 ```folder-toc
-folder: Projects/Alpha   # optional; default = folder this note is bound to, else the note's own folder
-depth: 2                 # optional; default unlimited
+folder: 项目/第一卷
+depth: 2
 ```
 ````
 
-- **Bind**: right-click a folder → *Create folder TOC note* (created next to the folder as `<folder>.md`) / *Use existing note as folder TOC…*, or right-click a note → *Make this note a folder TOC…*. Unbinding never deletes files.
-- **Browse**: arrow expands/collapses (remembered); clicking a name opens it. A folder with a bound TOC note opens that note.
-- **Sort**: drag rows among siblings, or right-click → Move up/down. Order lives in plugin data; names and paths never change. Default order is natural (`第二章` < `第十章`, `2` < `10`), folders first. Right-click folder / *New* → *Restore default order*.
-- **Create**: hover a folder → `+`, or *New* under the tree. Notes, folders and canvases land in that folder.
+两个参数都可以省略。不写 `folder`，就显示这篇笔记绑定的文件夹，没绑定就显示它所在的文件夹。不写 `depth`，就不限层数。
 
-Data (bindings, order, expanded state) is stored in `.obsidian/plugins/better-folder-notes/data.json`. Without the plugin, the block is a plain code block and every file is untouched.
+## 安装
 
-## Develop
+还没上架社区插件市场。先到 [Releases](../../releases) 下载 `main.js`、`manifest.json`、`styles.css`，放进库里的 `.obsidian/plugins/better-folder-notes/`，重启 Obsidian 后在「第三方插件」里打开。
+
+## 顺便说一句
+
+排序和绑定都存在插件自己的 `data.json` 里，不会动你的笔记。哪天不想用了，直接卸掉，笔记还是原来的样子。
+
+手机上暂时还不能拖拽排序，可以用右键菜单里的「上移」「下移」。
+
+## 开发
 
 ```bash
 npm install
-npm run build   # typecheck + bundle to main.js
-npm test        # natural-sort tests
+npm run dev     # 改代码时自动重新构建
+npm run build
+npm test
 ```
 
-`test-vault/` is a sample vault with the plugin symlinked in.
+## License
+
+MIT
