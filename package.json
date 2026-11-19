@@ -1,0 +1,19 @@
+{
+  "name": "better-folder-notes",
+  "version": "0.1.0",
+  "description": "Folder TOC notes with collapsible trees, custom ordering and context-aware creation.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "test": "node esbuild.config.mjs test && node --test test-dist/sort.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.24.0",
+    "obsidian": "latest",
+    "typescript": "^5.6.0"
+  }
+}
