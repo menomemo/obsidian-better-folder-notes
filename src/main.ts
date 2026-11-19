@@ -70,6 +70,9 @@ export default class BetterFolderNotes extends Plugin {
 
 		this.app.workspace.onLayoutReady(() => {
 			this.registerEvent(this.app.vault.on("create", () => this.requestRefresh()));
+			// Headings shown under notes come from the metadata cache.
+			this.registerEvent(this.app.metadataCache.on("changed", () => this.requestRefresh()));
+			this.registerEvent(this.app.metadataCache.on("resolved", () => this.requestRefresh()));
 			this.registerEvent(this.app.vault.on("delete", (f) => this.onDelete(f)));
 			this.registerEvent(this.app.vault.on("rename", (f, old) => this.onRename(f, old)));
 			this.requestRefresh();

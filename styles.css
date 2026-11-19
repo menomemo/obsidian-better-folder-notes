@@ -91,6 +91,10 @@
 	height: 14px;
 }
 
+.bfn-row.bfn-heading {
+	color: var(--text-muted);
+}
+
 .bfn-children {
 	margin-left: 13px;
 	padding-left: 4px;

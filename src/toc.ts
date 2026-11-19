@@ -2,6 +2,12 @@ import { Keymap, MarkdownRenderChild, Menu, TAbstractFile, TFile, TFolder, norma
 import type BetterFolderNotes from "./main";
 import { t } from "./i18n";
 
+interface HeadingNode {
+	heading: string;
+	level: number;
+	children: HeadingNode[];
+}
+
 interface BlockOptions {
 	folder?: string;
 	depth: number;
@@ -117,7 +123,8 @@ export class TocBlock extends MarkdownRenderChild {
 
 	private renderRow(container: HTMLElement, f: TAbstractFile, parent: TFolder, siblings: TAbstractFile[], level: number) {
 		const isFolder = f instanceof TFolder;
-		const canExpand = isFolder && level < this.opts.depth;
+		const headings = f instanceof TFile && f.extension === "md" ? this.headingTree(f) : [];
+		const canExpand = (isFolder || headings.length > 0) && level < this.opts.depth;
 		const open = canExpand && this.plugin.isExpanded(f.path);
 
 		const row = container.createDiv({ cls: "bfn-row" });
@@ -167,6 +174,46 @@ export class TocBlock extends MarkdownRenderChild {
 			const sub = container.createDiv({ cls: "bfn-children" });
 			const n = this.renderChildren(sub, f, level + 1);
 			if (!n) sub.createDiv({ cls: "bfn-muted bfn-row-empty", text: t.empty });
+		} else if (open && f instanceof TFile) {
+			this.renderHeadings(container.createDiv({ cls: "bfn-children" }), f, headings, level + 1, f.path);
+		}
+	}
+
+	/** A note's headings as a tree, from Obsidian's metadata cache. */
+	private headingTree(file: TFile): HeadingNode[] {
+		const roots: HeadingNode[] = [];
+		const stack: HeadingNode[] = [];
+		for (const h of this.app.metadataCache.getFileCache(file)?.headings ?? []) {
+			const node: HeadingNode = { heading: h.heading, level: h.level, children: [] };
+			while (stack.length && stack[stack.length - 1].level >= h.level) stack.pop();
+			(stack.length ? stack[stack.length - 1].children : roots).push(node);
+			stack.push(node);
+		}
+		return roots;
+	}
+
+	/** Heading rows: arrow expands sub-headings, clicking jumps to that heading. */
+	private renderHeadings(container: HTMLElement, file: TFile, nodes: HeadingNode[], level: number, keyPrefix: string) {
+		for (const node of nodes) {
+			const key = `${keyPrefix}#${node.heading}`;
+			const canExpand = node.children.length > 0 && level < this.opts.depth;
+			const open = canExpand && this.plugin.isExpanded(key);
+
+			const row = container.createDiv({ cls: "bfn-row bfn-heading" });
+			const toggle = row.createSpan({ cls: "bfn-toggle" });
+			if (canExpand) {
+				setIcon(toggle, "right-triangle");
+				toggle.toggleClass("is-collapsed", !open);
+				toggle.onclick = (e) => {
+					e.stopPropagation();
+					this.plugin.setExpanded(key, !open);
+				};
+			}
+			row.createSpan({ cls: "bfn-name", text: node.heading });
+			row.onclick = (e) =>
+				void this.app.workspace.openLinkText(`${file.path}#${node.heading}`, this.sourcePath, Keymap.isModEvent(e));
+
+			if (open) this.renderHeadings(container.createDiv({ cls: "bfn-children" }), file, node.children, level + 1, key);
 		}
 	}
 
