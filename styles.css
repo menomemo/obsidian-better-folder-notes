@@ -149,8 +149,9 @@
 }
 
 body.bfn-sorting,
-body.bfn-sorting * {
-	cursor: grabbing !important;
+body.bfn-sorting .bfn-toc,
+body.bfn-sorting .bfn-toc * {
+	cursor: grabbing;
 }
 
 .bfn-row.is-dragging {

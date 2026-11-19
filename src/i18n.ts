@@ -1,4 +1,4 @@
-import * as obsidian from "obsidian";
+import { getLanguage } from "obsidian";
 
 const en = {
 	openToc: "Open folder TOC",
@@ -199,20 +199,9 @@ export type LanguagePref = "auto" | "en" | "zh" | "ja" | "ko" | "es";
 /** Current UI strings. Mutated in place by applyLanguage so imports stay live. */
 export const t: typeof en = { ...en };
 
-function obsidianLanguage(): string {
-	// getLanguage() exists since Obsidian 1.8.7; older versions store the choice in localStorage.
-	const get = (obsidian as { getLanguage?: () => string }).getLanguage;
-	if (typeof get === "function") return get();
-	try {
-		return window.localStorage.getItem("language") ?? "en";
-	} catch {
-		return "en";
-	}
-}
-
 /** "auto" follows Obsidian's app language; a language code pins it (set `language` in data.json). */
 export function applyLanguage(pref: LanguagePref = "auto") {
-	const lang = pref === "auto" ? obsidianLanguage() : pref;
+	const lang = pref === "auto" ? getLanguage() : pref;
 	// "zh-TW" → "zh", "es-419" → "es"; anything unsupported falls back to English.
 	Object.assign(t, LANGS[lang.toLowerCase().split("-")[0]] ?? en);
 }

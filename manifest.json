@@ -1,8 +1,8 @@
 {
   "id": "better-folder-notes",
   "name": "Better Folder Notes",
-  "version": "0.3.0",
-  "minAppVersion": "1.5.7",
+  "version": "0.3.1",
+  "minAppVersion": "1.8.7",
   "description": "Turn any note into a folder's table of contents: collapsible tree, drag-to-reorder without renaming, and create files right where they belong.",
   "author": "menomemo",
   "isDesktopOnly": false

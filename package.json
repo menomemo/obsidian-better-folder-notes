@@ -1,6 +1,6 @@
 {
   "name": "better-folder-notes",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Folder TOC notes with collapsible trees, custom ordering and context-aware creation.",
   "main": "main.js",
   "private": true,

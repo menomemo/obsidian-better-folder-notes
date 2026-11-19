@@ -7,7 +7,7 @@ export class FolderSuggestModal extends FuzzySuggestModal<TFolder> {
 		this.setPlaceholder(t.pickFolder);
 	}
 	getItems(): TFolder[] {
-		return this.app.vault.getAllLoadedFiles().filter((f): f is TFolder => f instanceof TFolder);
+		return this.app.vault.getAllFolders(true);
 	}
 	getItemText(f: TFolder): string {
 		return f.isRoot() ? "/" : f.path;

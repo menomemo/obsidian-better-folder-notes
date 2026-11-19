@@ -14,7 +14,7 @@ interface ExplorerItem {
 }
 
 interface ExplorerView extends View {
-	getSortedFolderItems(folder: TFolder): ExplorerItem[];
+	getSortedFolderItems: (this: ExplorerView, folder: TFolder) => ExplorerItem[];
 	requestSort?: () => void;
 }
 
