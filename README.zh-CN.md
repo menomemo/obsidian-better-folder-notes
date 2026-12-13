@@ -46,9 +46,9 @@ depth: 2
 
 ## 安装
 
-等 Obsidian 审核通过后，可以在「设置 → 第三方插件」里搜 **Better Folder Notes** 安装。
+[在 Obsidian 中打开 Better Folder Notes](obsidian://show-plugin?id=better-folder-notes)，或在「设置 → 第三方插件 → 浏览」里搜索 **Better Folder Notes**，安装并启用。
 
-在那之前，或者想手动安装：到 [Releases](../../releases) 下载 `main.js`、`manifest.json`、`styles.css`，放进库里的 `.obsidian/plugins/better-folder-notes/`，重启 Obsidian 后在「第三方插件」里打开。
+如果想手动安装：到 [Releases](../../releases) 下载 `main.js`、`manifest.json`、`styles.css`，放进库里的 `.obsidian/plugins/better-folder-notes/`，重启 Obsidian 后在「第三方插件」里打开。
 
 ## 顺便说一句
 

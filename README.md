@@ -48,9 +48,9 @@ Both options are optional. Without `folder`, the block shows the folder this not
 
 ## Installing
 
-Once Obsidian's review is done, search for **Better Folder Notes** under Settings → Community plugins.
+Open [Better Folder Notes in Obsidian](obsidian://show-plugin?id=better-folder-notes), or search for **Better Folder Notes** under Settings → Community plugins → Browse. Install and enable the plugin.
 
-Until then, or to install by hand, download `main.js`, `manifest.json` and `styles.css` from [Releases](../../releases), put them in `.obsidian/plugins/better-folder-notes/` inside your vault, restart Obsidian and enable the plugin under Community plugins.
+To install by hand, download `main.js`, `manifest.json` and `styles.css` from [Releases](../../releases), put them in `.obsidian/plugins/better-folder-notes/` inside your vault, restart Obsidian and enable the plugin under Community plugins.
 
 ## Good to know
 
