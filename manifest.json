@@ -4,6 +4,6 @@
   "version": "0.3.2",
   "minAppVersion": "1.8.7",
   "description": "Turn any note into a folder's table of contents: collapsible tree, drag-to-reorder without renaming, and create files right where they belong.",
-  "author": "menomemo",
+  "author": "asyuzual",
   "isDesktopOnly": false
 }
